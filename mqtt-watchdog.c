@@ -443,8 +443,8 @@ void topic_end(void) {
 //
 // Messages arrive on the mqtt thread and only update entity state; the main loop sends the notifications (which can take seconds).
 
-#define MAX_ALERTS 32
-#define MAX_ALERT_ENTITIES 256
+#define MAX_ALERTS 64
+#define MAX_ALERT_ENTITIES 512
 #define ALERT_NAME_MAX 96
 #define ALERT_VALUE_MAX 64
 #define ALERT_DETAILS_MAX 512
