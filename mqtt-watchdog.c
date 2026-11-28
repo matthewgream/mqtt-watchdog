@@ -437,7 +437,7 @@ void topic_end(void) {
 // (`equals`), or a number below or above one (`below`, `above`: a lock's battery below 25); `field=.` is the whole message, for
 // one that isn't JSON (a bridge's status: online, offline);
 // notifications go out once that has held for `hold`, as a reminder every `repeat` while it lasts, and when it clears. The entity is
-// the part of the topic matched by wildcards (zigbee2mqtt/+ -> the device name), or the message's `key` field (a room's name), or,
+// the part of the topic matched by wildcards (zigbee/+ -> the device name), or the message's `key` field (a room's name), or,
 // for a message holding an array of entries (system/devices/scan), each entry named by its `key` field. With `flags`, an entry is only watched when that field holds a
 // notifiable(hold/repeat) flag -- which also gives its thresholds -- and not 'ignore', as in devices-known.conf.
 //

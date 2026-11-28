@@ -32,8 +32,8 @@ Alerts (alert.N.*):
   repeat     reminder interval while it holds (default 0: none)
   recover    notify when it clears (default true)
 
-The entity is the part of the topic matched by wildcards (zigbee2mqtt/+ -> the device), or each array entry.
-A field absent from a message leaves the entity alone, so zigbee2mqtt/+ with field smoke only watches devices
+The entity is the part of the topic matched by wildcards (zigbee/+ -> the device), or each array entry.
+A field absent from a message leaves the entity alone, so zigbee/+ with field smoke only watches devices
 that report smoke.
 
 Notifications: each one also goes to MQTT, as JSON, not retained (QoS 1), on mqtt-topic - by default
