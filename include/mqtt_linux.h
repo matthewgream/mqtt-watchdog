@@ -3,6 +3,8 @@
 // -----------------------------------------------------------------------------------------------------------------------------------------
 
 #include <mosquitto.h>
+#include <time.h>
+#include <unistd.h>
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -114,8 +116,10 @@ bool mqtt_begin(const MqttConfig *config) {
         return false;
     }
     printf("mqtt: connecting (host='%s', port=%d, ssl=%s, client='%s')\n", host, port, ssl ? "true" : "false", config->client);
-    char client_id[24];
-    sprintf(client_id, "%s-%06X", config->client ? config->client : "mqtt-linux", rand() & 0xFFFFFF);
+    // the suffix tells this process from any other with the same client (a second copy, a test run): the broker
+    // drops a client when another connects with its id. Not rand(): unseeded, every process gets the same one
+    char client_id[128];
+    snprintf(client_id, sizeof(client_id), "%s-%06X", config->client ? config->client : "mqtt-linux", (unsigned int)(time(NULL) ^ getpid()) & 0xFFFFFF);
     int result;
     mosquitto_lib_init();
     mosq = mosquitto_new(client_id, true, NULL);
