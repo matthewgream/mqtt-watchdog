@@ -2,7 +2,8 @@ Watchdog service for MQTT topics to alert (via. email and ntfy) on inactivity th
 and on the content of JSON messages (e.g. zigbee2mqtt device alarms, network device scans).
 
 (0) read config file, and issue start up notification
-(1) monitor configured topics for messages: track reception/timestamp
+(1) monitor configured topics for messages: track reception/timestamp - a retained copy, handed again at the watchdog's
+    (re)subscription, is not a message received (the publisher may have stopped long ago); the alerts do take its value
 (2) if no message received on topic by
   (a) level 1 threshold, issue alert notification
   (b) level 2 threshold, issue alert notification and trigger systemd service restart

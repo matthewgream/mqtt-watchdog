@@ -195,12 +195,20 @@ void mqtt_send(const char *topic, const char *message, const int length) {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // -----------------------------------------------------------------------------------------------------------------------------------------
 
+// whether the message being processed is the broker's retained copy, handed to us at our (re)subscription - not news (a
+// live message comes with the flag clear, however it was published): for a message processor that cares when things are heard
+static bool mqtt_message_retained_current = false;
+bool mqtt_message_retained(void) { return mqtt_message_retained_current; }
+
 void mqtt_message_callback(struct mosquitto *m, void *obj, const struct mosquitto_message *message) {
     if (m != mosq)
         return;
     const mqtt_callback_data *callback_data = (mqtt_callback_data *)obj;
-    if (callback_data && callback_data->message_processor)
+    if (callback_data && callback_data->message_processor) {
+        mqtt_message_retained_current = message->retain;
         callback_data->message_processor(message->topic, (const char *)message->payload, message->payloadlen);
+        mqtt_message_retained_current = false;
+    }
 }
 
 void mqtt_subscribe_callback(struct mosquitto *m, void *obj __attribute__((unused)), int mid, int qos_count __attribute__((unused)),

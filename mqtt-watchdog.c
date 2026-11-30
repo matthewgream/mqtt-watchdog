@@ -875,8 +875,11 @@ void alert_end(void) {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // -----------------------------------------------------------------------------------------------------------------------------------------
 
+// a retained copy, handed again at our (re)subscription, is not a sign of life (the publisher may have stopped long ago): not
+// for the topics' silence - but its value is the latest, so it is for the alerts
 void message_receive(const char *topic, const char *payload, const int length) {
-    topic_receive_message(topic);
+    if (!mqtt_message_retained())
+        topic_receive_message(topic);
     alert_receive_message(topic, payload, length);
 }
 
